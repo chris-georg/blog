@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Blog - Preview Section</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a3a, #2d4a5f);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Blog Section Styles */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .blog {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 40px;
+        }
+        
+        .blog h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #2d4a5f;
+            position: relative;
+        }
+        
+        .blog h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            border-radius: 2px;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .post {
+            background: #f9f9f9;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .post:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .post img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .post:hover img {
+            transform: scale(1.05);
+        }
+        
+        .post-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .post h4 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #2d4a5f;
+            line-height: 1.4;
+        }
+        
+        .post h4 a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .post:hover h4 a {
+            color: #ff7e5f;
+        }
+        
+        .meta {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .meta i {
+            margin-right: 5px;
+            color: #ff7e5f;
+        }
+        
+        .excerpt {
+            color: #555;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            color: #ff7e5f;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+        
+        .read-more i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .post:hover .read-more i {
+            transform: translateX(5px);
+        }
+        
+        .fade-up {
+            animation: fadeUp 0.8s ease-out;
+        }
+        
+        .zoom-in {
+            animation: zoomIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .demo-note {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 40px;
+            color: white;
+            text-align: center;
+            max-width: 800px;
+        }
+        
+        .demo-note h3 {
+            margin-bottom: 10px;
+            color: #feb47b;
+        }
+        
+        .redirect-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalAppear 0.4s ease-out;
+        }
+        
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .modal-content h3 {
+            color: #2d4a5f;
+            margin-bottom: 15px;
+        }
+        
+        .modal-content p {
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #777;
+            border: 2px solid #ddd;
+        }
+        
+        .btn-outline:hover {
+            background: #f5f5f5;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .blog h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fitness & Coaching Blog</h1>
+            <p class="subtitle">Click on any blog post to read the full article. Each post will redirect you to a dedicated page with complete content.</p>
+        </header>
+        
+        <!-- BLOG PREVIEW (SEO) -->
+        <section class="section blog fade-up">
+            <div class="container">
+                <h2>From the Blog</h2>
+                <div class="blog-grid">
+                    <article class="post zoom-in" data-url="blog/fat-loss-tips.html">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Fat loss tips">
+                        <div class="post-content">
+                            <h4><a href="#">5 Science-Based Tips for Faster Fat Loss</a></h4>
+                            <p class="meta"><i class="far fa-calendar"></i> May 2025 • <i class="far fa-clock"></i> 6 min read</p>
+                            <p class="excerpt">Discover evidence-based strategies to accelerate your fat loss journey without extreme diets or unsustainable workouts.</p>
+                            <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="post zoom-in" data-url="blog/meal-prep-guide.html">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Meal prep">
+                        <div class="post-content">
+                            <h4><a href="#">How to Meal Prep Like a Pro (Without Losing Your Mind)</a></h4>
+                            <p class="meta"><i class="far fa-calendar"></i> Apr 2025 • <i class="far fa-clock"></i> 5 min read</p>
+                            <p class="excerpt">Learn efficient meal preparation techniques that save time, reduce stress, and keep your nutrition on track all week long.</p>
+                            <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="post zoom-in" data-url="blog/full-body-workout.html">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Workout plan">
+                        <div class="post-content">
+                            <h4><a href="#">The Best 30-Min Full Body Workout</a></h4>
+                            <p class="meta"><i class="far fa-calendar"></i> Mar 2025 • <i class="far fa-clock"></i> 7 min read</p>
+                            <p class="excerpt">Maximize your gym time with this efficient full-body workout that targets all major muscle groups in just 30 minutes.</p>
+                            <a href="#" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+        <div class="demo-note">
+            <h3>How It Works</h3>
+            <p>This blog section demonstrates redirect functionality. In a real implementation, clicking on any blog post would redirect the user to the full article page. The URLs for each post are stored in the data-url attribute of each article element.</p>
+        </div>
+    </div>
+    
+    <!-- Redirect Modal -->
+    <div class="redirect-modal" id="redirectModal">
+        <div class="modal-content">
+            <h3>Redirecting to Blog Post</h3>
+            <p>You are about to be redirected to the full blog post. In a live website, this would take you to the complete article.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="confirmRedirect">Continue</button>
+                <button class="btn btn-outline" id="cancelRedirect">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const posts = document.querySelectorAll('.post');
+            const modal = document.getElementById('redirectModal');
+            const confirmBtn = document.getElementById('confirmRedirect');
+            const cancelBtn = document.getElementById('cancelRedirect');
+            
+            let targetUrl = '';
+            
+            // Add click event to each blog post
+            posts.forEach(post => {
+                post.addEventListener('click', function(e) {
+                    // Don't trigger if user clicked on the read more link
+                    if (e.target.tagName === 'A' && e.target.classList.contains('read-more')) {
+                        return;
+                    }
+                    
+                    targetUrl = this.getAttribute('data-url');
+                    modal.style.display = 'flex';
+                });
+            });
+            
+            // Handle redirect confirmation
+            confirmBtn.addEventListener('click', function() {
+                // In a real implementation, you would use:
+                // window.location.href = targetUrl;
+                
+                // For demo purposes, we'll just show an alert
+                modal.style.display = 'none';
+                alert(`In a live website, you would now be redirected to: ${targetUrl}`);
+            });
+            
+            // Handle redirect cancellation
+            cancelBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
